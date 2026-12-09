@@ -23,6 +23,21 @@ document.addEventListener('DOMContentLoaded', function() {
     year.textContent = new Date().getFullYear();
   });
 
+  const homeNav = document.querySelector('.home-page nav.site-nav');
+  const homeHero = document.querySelector('.home-page .section1.welcome');
+  if (homeNav && homeHero) {
+    const updateHomeNav = function() {
+      homeNav.classList.toggle(
+        'home-nav-at-top',
+        homeHero.getBoundingClientRect().bottom > homeNav.offsetHeight
+      );
+    };
+
+    updateHomeNav();
+    window.addEventListener('scroll', updateHomeNav, { passive: true });
+    window.addEventListener('resize', updateHomeNav);
+  }
+
   const menuLinks = document.querySelectorAll('.menu-items a');
   const menuIcon = document.querySelector(".menu-icon");
   const menu = document.getElementById("menu-items");

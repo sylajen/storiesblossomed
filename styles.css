@@ -498,9 +498,25 @@ nav a:visited {
 }
 
 .section1.welcome {
-  background: url(assets/blossoms.webm) repeat center center fixed;
-  background-size: cover;
+  background: #fff;
   overflow: hidden;
+}
+
+.home-page .section1.welcome {
+  background: #30232a;
+}
+
+.home-page .section1.welcome::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(28, 17, 24, 0.26), rgba(28, 17, 24, 0.44));
+}
+
+.home-page .welcome .hero-video {
+  z-index: 1;
 }
 
 .video-player { display: block; margin: 40px auto; }
@@ -914,9 +930,13 @@ nav a:visited {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(255, 251, 251, 0.08);
   mix-blend-mode: normal;
   pointer-events: none;
+}
+
+.home-page .inquiry-overlay {
+  background: rgba(255, 234, 241, 0.48);
 }
 
 .inquiry-content {
@@ -994,6 +1014,27 @@ nav a:visited {
 
 .inquiry-video.loaded ~ .inquiry-content .luxury-description {
   color: rgba(255, 255, 255, 0.9);
+}
+
+.home-page .inquiry-video.loaded ~ .inquiry-content {
+  color: var(--luxury-dark);
+}
+
+.home-page .inquiry-video.loaded ~ .inquiry-content .luxury-tagline {
+  color: #a65061;
+}
+
+.home-page .inquiry-video.loaded ~ .inquiry-content .luxury-heading {
+  color: var(--luxury-dark);
+}
+
+.home-page .inquiry-video.loaded ~ .inquiry-content .elegant-accent {
+  background: none;
+  -webkit-text-fill-color: #b76e79;
+}
+
+.home-page .inquiry-video.loaded ~ .inquiry-content .luxury-description {
+  color: #51454a;
 }
 
 /* Contact Form Section */
@@ -2735,19 +2776,19 @@ footer {
 .home-page .hero-title {
   font-size: clamp(26px, 5.5vw, 76px);
   letter-spacing: clamp(1px, 0.45vw, 6px);
-  color: var(--luxury-pink-300);
-  background: linear-gradient(135deg, var(--luxury-pink-300), var(--luxury-pink-300));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #fff;
+  background: none;
+  -webkit-text-fill-color: #fff;
+  text-shadow: 0 2px 18px rgba(28, 17, 24, 0.45);
   filter: none;
 }
 
 .home-page .scroll-text,
 .home-page .scroll-arrow {
-  color: var(--luxury-pink-300);
+  color: #fff;
   background: none;
   -webkit-text-fill-color: currentColor;
+  text-shadow: 0 1px 8px rgba(28, 17, 24, 0.65);
 }
 
 .home-page .luxury-intro {
@@ -2809,6 +2850,10 @@ footer {
   background: #fff2f5;
 }
 
+.home-page .luxury-cta {
+  background: #fff;
+}
+
 .home-page .experience-grid {
   gap: 20px;
 }
@@ -2834,6 +2879,13 @@ footer {
   letter-spacing: 0.08em;
 }
 
+.home-page .intro-about-link {
+  margin-top: 24px;
+  padding: 12px 26px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
 .home-page .luxury-btn:hover {
   transform: none;
   background: var(--luxury-pink-300);
@@ -2845,35 +2897,53 @@ footer {
   color: var(--luxury-pink-300);
 }
 
-.holiday-home-link {
+.home-page .hero-location {
+  margin: clamp(14px, 2.5vh, 22px) 0 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(11px, 1.2vw, 14px);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.5;
+  text-shadow: 0 1px 8px rgba(28, 17, 24, 0.65);
+}
+
+.home-page .hero-actions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 4vw, 48px);
-  width: max-content;
-  max-width: calc(100% - 40px);
-  margin-top: clamp(20px, 3vh, 30px);
-  padding: 13px 20px;
-  border: 1px solid rgba(248, 164, 164, 0.42);
-  background: rgba(255, 251, 251, 0.88);
-  color: var(--luxury-dark);
+  gap: 10px;
+  margin-top: clamp(16px, 2.5vh, 22px);
+}
+
+.home-page .hero-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--luxury-pink-300);
+  border-radius: 2px;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(44, 44, 44, 0.06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.holiday-home-link > span:last-child {
-  color: var(--luxury-pink-300);
-  white-space: nowrap;
+.home-page .hero-action-primary {
+  background: var(--luxury-pink-300);
+  color: #fff;
+  -webkit-text-fill-color: currentColor;
 }
 
-.holiday-home-link:hover {
-  background: #fff;
-  color: var(--luxury-dark);
+.home-page .hero-action-secondary {
+  background: rgba(255, 251, 251, 0.94);
+  color: #9c515e;
+  -webkit-text-fill-color: currentColor;
+}
+
+.home-page .hero-action:hover {
+  transform: translateY(-1px);
   opacity: 1;
 }
 
@@ -2882,18 +2952,9 @@ footer {
     padding: 24px 8px;
   }
 
-  .holiday-home-link {
-    width: auto;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
-    padding: 11px 13px;
-    font-size: 9px;
-    text-align: left;
-  }
-
-  .holiday-home-link > span:last-child {
-    text-align: left;
+  .home-page .hero-location {
+    max-width: 300px;
+    padding: 0 12px;
   }
 }
 
@@ -3546,4 +3607,62 @@ footer.site-footer {
   .client-gallery-page .event-card {
     padding: 26px 18px;
   }
+}
+
+.about-intro-btn {
+  margin-top: 24px;
+}
+
+.home-page nav.site-nav {
+  background-color: rgba(255, 251, 251, 0.96);
+  background-image: none;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.home-page nav.site-nav .logo {
+  transition: filter 0.4s ease;
+}
+
+.home-page nav.site-nav.home-nav-at-top {
+  background-color: transparent;
+  background-image: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.home-page nav.site-nav.home-nav-at-top .logo {
+  filter: brightness(0) invert(1);
+}
+
+.home-page nav.site-nav.home-nav-at-top .nav-links a,
+.home-page nav.site-nav.home-nav-at-top .site-nav-cta a {
+  color: #fff;
+  -webkit-text-fill-color: currentColor;
+}
+
+.home-page nav.site-nav.home-nav-at-top .nav-links a::after {
+  background: #fff;
+}
+
+.home-page nav.site-nav.home-nav-at-top .site-nav-cta a {
+  border-color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.home-page nav.site-nav.home-nav-at-top .site-nav-cta a:hover {
+  color: #9c515e;
+  -webkit-text-fill-color: currentColor;
+  background: #fff;
+}
+
+.home-page nav.site-nav.home-nav-at-top .menu-icon {
+  color: #fff;
+}
+
+.home-page nav.site-nav.home-nav-at-top .menu-icon .icon::before,
+.home-page nav.site-nav.home-nav-at-top .menu-icon .icon::after,
+.home-page nav.site-nav.home-nav-at-top .menu-icon .icon span {
+  background: #fff;
 }
